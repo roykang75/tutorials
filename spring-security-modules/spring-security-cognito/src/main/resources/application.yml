@@ -1,0 +1,15 @@
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          cognito:
+            client-id: ${COGNITO_CLIENT_ID}
+            client-secret: ${COGNITO_CLIENT_SECRET}
+            scope: openid
+            redirect-uri: http://localhost:8080/login/oauth2/code/cognito
+            clientName: mayo # your_clientName
+        provider:
+          cognito:
+            issuerUri: https://cognito-idp.ap-northeast-2.amazonaws.com/ap-northeast-2_Icp3pgrYe
+            user-name-attribute: cognito:username
